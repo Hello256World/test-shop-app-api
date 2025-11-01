@@ -1,0 +1,167 @@
+basePath: /v1
+host: localhost:8080
+info:
+  contact: {}
+  description: This is the API documentation for the Shop project.
+  title: Shop API
+  version: "2.0"
+paths:
+  /limited/admins:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Create Admin
+      parameters:
+      - in: formData
+        name: confirm_password
+        required: true
+        type: string
+      - in: formData
+        name: password
+        required: true
+        type: string
+      - in: formData
+        name: phone
+        required: true
+        type: string
+      - in: formData
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      security:
+      - JWT: []
+      summary: Create Admin
+      tags:
+      - Super Admin
+  /public/admin-token:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Admin Sign In
+      parameters:
+      - in: formData
+        name: password
+        required: true
+        type: string
+      - in: formData
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Admin Sign In
+      tags:
+      - Auth
+  /public/otp:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Send OTP to Customer
+      parameters:
+      - in: formData
+        name: phone
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: OTP
+      tags:
+      - Auth
+  /public/signin:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Customer Sign Up
+      parameters:
+      - in: formData
+        name: password
+        type: string
+      - in: formData
+        name: phone
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Customer Sign in
+      tags:
+      - Auth
+  /public/signup:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Customer Sign In
+      parameters:
+      - in: formData
+        name: fullname
+        required: true
+        type: string
+      - in: formData
+        name: phone
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Customer Sign up
+      tags:
+      - Auth
+  /public/super-admin-token:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Customer Sign In
+      parameters:
+      - in: formData
+        name: password
+        required: true
+        type: string
+      - in: formData
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: SuperAdmin Sign in
+      tags:
+      - Auth
+  /restricted/orders:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Create a new order for the customer
+      parameters:
+      - in: formData
+        name: address_id
+        required: true
+        type: integer
+      - in: formData
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Order created successfully
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - JWT: []
+      summary: Create Order
+      tags:
+      - Orders
+schemes:
+- http
+securityDefinitions:
+  JWT:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
